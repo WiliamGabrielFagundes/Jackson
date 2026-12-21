@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Institucional - Login</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏫</text></svg>">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="header">
+            <div class="logo">🏫</div>
+            <h1>Portal Institucional</h1>
+            <p class="subtitle">Acesse sua área de trabalho</p>
+            <br>
+        </div>
+
+        <form>
+
+            <div class="form-group">
+                <label for="cpf">CPF:</label>
+                <input
+                    type="text"
+                    id="cpf"
+                    placeholder="Digite seu CPF"
+                    maxlength="14"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="senha">Senha:</label>
+                <input
+                    type="password"
+                    id="senha"
+                    placeholder="Digite sua senha"
+                >
+            </div>
+
+            <p class="options-title">
+                Escolha o portal de acesso:
+            </p>
+
+            <div class="options">
+
+                <label class="option">
+                    <input type="radio" name="portal" value="rh">
+                        <a href="rh.html">Portal RH</a>
+                </label>
+
+                <label class="option">
+                    <input type="radio" name="portal" value="professor">
+                    <a href="professor.htm">Portal Professor</a>
+                </label>
+
+                <label class="option">
+                    <input type="radio" name="portal" value="secretaria">
+                    <a href="secretaria.html">Portal Secretaria</a>
+                </label>
+
+                <label class="option">
+                    <input type="radio" name="portal" value="aluno">
+                    <a href="aluno.html">Portal Aluno</a>
+                </label>
+
+            </div>
+
+            <button type="button" class="btn-login">
+                ENTRAR
+            </button>
+
+        </form>
+
+        <footer>
+            Portal Institucional © 2026
+        </footer>
+
+    </div>
+
+</body>
+</html>

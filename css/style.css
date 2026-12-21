@@ -1,0 +1,184 @@
+
+/* =================================
+   CONFIGURAÇÕES GERAIS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f4f8;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* =================================
+   CABEÇALHO
+================================= */
+
+header {
+    background: #173f68;
+    color: white;
+    padding: 22px 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 24px;
+}
+
+header span {
+    font-size: 14px;
+    color: #d5e7fa;
+}
+
+/* =================================
+   CONTEÚDO PRINCIPAL
+================================= */
+
+.container {
+    max-width: 1100px;
+    width: 100%;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.welcome {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.welcome h2 {
+    color: #173f68;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #777;
+}
+
+.section-title {
+    color: #333;
+    margin-bottom: 18px;
+    font-size: 19px;
+    text-align: center;
+}
+
+/* =================================
+   MENU DE OPÇÕES
+================================= */
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    justify-items: center;
+}
+
+.card {
+    width: 100%;
+    max-width: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e5eaf0;
+    box-shadow: 0 3px 12px rgba(0,0,0,.06);
+    transition: .2s;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #2677b9;
+    box-shadow: 0 6px 18px rgba(0,0,0,.1);
+}
+
+.icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #173f68;
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+
+.card p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =================================
+   CHAT
+================================= */
+
+.chat-options {
+    margin-top: 12px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chat-options span {
+    background: #eaf3fc;
+    color: #1766a3;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+/* =================================
+   RODAPÉ
+================================= */
+
+footer {
+    text-align: center;
+    color: #999;
+    padding: 30px;
+    font-size: 12px;
+}
+
+/* =================================
+   RESPONSIVIDADE
+================================= */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 18px;
+    }
+
+    header h1 {
+        font-size: 19px;
+    }
+
+    .container {
+        margin: 25px auto;
+    }
+
+    .menu {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        max-width: 100%;
+    }
+}
