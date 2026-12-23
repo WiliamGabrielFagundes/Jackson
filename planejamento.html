@@ -1,43 +1,51 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Planejamento</title>
+
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📅</text></svg>">
-    <link rel="stylesheet" href="css/style.css">
 
     <link rel="stylesheet" href="css/style.css">
-
 
     <script src="modoescuro.js"></script>
-    <script src="planejamento.js"></script>
 </head>
 
 <body>
 
 <header class="planning-header">
 
-    <a href="professor.htm">&larr;</a>
+    <a href="professor.htm" class="back-link">&larr;</a>
 
     <h1>📅 Planejamento</h1>
 
     <button id="theme-toggle" onclick="toggleTheme()">
         🌙 Modo escuro
     </button>
-    
-    <br>
+
     <span>Portal do Professor</span>
 
 </header>
 
+
 <main class="container planning-container">
 
+    <!-- APRESENTAÇÃO -->
+
     <section class="welcome">
+
         <h2>Planejamento Pedagógico</h2>
-        <p>Organização e acompanhamento do planejamento da turma.</p>
+
+        <p>
+            Organização e acompanhamento do planejamento da turma.
+        </p>
+
     </section>
+
 
     <!-- IDENTIFICAÇÃO DA TURMA -->
 
@@ -48,53 +56,119 @@
         <div class="planning-grid">
 
             <div class="planning-field">
+
                 <label for="turma">Turma:</label>
-                <input type="text" id="turma" placeholder="Ex: Maternal 2A">
+
+                <input
+                    type="text"
+                    id="turma"
+                    placeholder="Ex: Maternal 2A"
+                >
+
             </div>
 
+
             <div class="planning-field">
+
                 <label for="carga">Carga horária:</label>
-                <input type="text" id="carga" placeholder="Ex: 40 horas semanais">
+
+                <input
+                    type="text"
+                    id="carga"
+                    placeholder="Ex: 40 horas semanais"
+                >
+
             </div>
 
+
             <div class="planning-field">
+
                 <label for="alunos">Quantidade de alunos:</label>
-                <input type="number" id="alunos" placeholder="Quantidade">
+
+                <input
+                    type="number"
+                    id="alunos"
+                    placeholder="Quantidade"
+                >
+
             </div>
 
+
             <div class="planning-field">
-                <label for="professores">Quantidade de professores:</label>
-                <input type="number" id="professores" placeholder="Quantidade">
+
+                <label for="professores">
+                    Quantidade de professores:
+                </label>
+
+                <input
+                    type="number"
+                    id="professores"
+                    placeholder="Quantidade"
+                >
+
             </div>
 
         </div>
+
+
+        <!-- PERÍODO -->
 
         <div class="planning-grid period-grid">
 
             <div class="planning-field">
+
                 <label for="inicio">Período - De:</label>
-                <input type="date" id="inicio">
+
+                <input
+                    type="date"
+                    id="inicio"
+                >
+
             </div>
 
+
             <div class="planning-field">
+
                 <label for="fim">Período - Até:</label>
-                <input type="date" id="fim">
+
+                <input
+                    type="date"
+                    id="fim"
+                >
+
             </div>
 
         </div>
 
+
+        <!-- GERENCIAMENTO -->
+
         <div class="manage-area">
+
             <label for="gerenciar">Gerenciamento:</label>
 
             <select id="gerenciar">
+
                 <option value="">Selecione</option>
-                <option>Em elaboração</option>
-                <option>Em andamento</option>
-                <option>Finalizado</option>
+
+                <option value="Em elaboração">
+                    Em elaboração
+                </option>
+
+                <option value="Em andamento">
+                    Em andamento
+                </option>
+
+                <option value="Finalizado">
+                    Finalizado
+                </option>
+
             </select>
+
         </div>
 
     </section>
+
 
     <!-- EQUIPE -->
 
@@ -103,10 +177,12 @@
         <h2>👥 Equipe</h2>
 
         <textarea
+            id="equipe"
             placeholder="Registre os professores, auxiliares e demais profissionais envolvidos..."
         ></textarea>
 
     </section>
+
 
     <!-- ROTINA -->
 
@@ -115,10 +191,12 @@
         <h2>🕒 Rotina</h2>
 
         <textarea
+            id="rotina"
             placeholder="Descreva a rotina diária da turma..."
         ></textarea>
 
     </section>
+
 
     <!-- ALIMENTAÇÃO -->
 
@@ -127,10 +205,12 @@
         <h2>🍎 Alimentação</h2>
 
         <textarea
+            id="alimentacao"
             placeholder="Descreva os horários, refeições e observações sobre a alimentação..."
         ></textarea>
 
     </section>
+
 
     <!-- ESPECIFICIDADES -->
 
@@ -139,10 +219,12 @@
         <h2>⭐ Especificidades</h2>
 
         <textarea
+            id="especificidades"
             placeholder="Registre as características, necessidades e particularidades da turma..."
         ></textarea>
 
     </section>
+
 
     <!-- JUSTIFICATIVA -->
 
@@ -151,12 +233,14 @@
         <h2>📖 Justificativa</h2>
 
         <textarea
+            id="justificativa"
             placeholder="Apresente os motivos e fundamentos deste planejamento..."
         ></textarea>
 
     </section>
 
-    <!-- PROPOSTA GERAL -->
+
+    <!-- PROPOSTA GERAL OU SEMANAL -->
 
     <section class="planning-panel">
 
@@ -165,18 +249,37 @@
         <div class="proposal-options">
 
             <label>
-                <input type="radio" name="tipo-proposta" value="geral" checked>
+
+                <input
+                    type="radio"
+                    name="tipo-proposta"
+                    value="geral"
+                    checked
+                >
+
                 Proposta geral
+
             </label>
 
+
             <label>
-                <input type="radio" name="tipo-proposta" value="semanal">
+
+                <input
+                    type="radio"
+                    name="tipo-proposta"
+                    value="semanal"
+                >
+
                 Por semanas
+
             </label>
 
         </div>
 
-        <label for="proposta">Descrição da proposta:</label>
+
+        <label for="proposta">
+            Descrição da proposta:
+        </label>
 
         <textarea
             id="proposta"
@@ -185,6 +288,7 @@
         ></textarea>
 
     </section>
+
 
     <!-- DIÁRIO -->
 
@@ -195,49 +299,93 @@
         <div class="planning-grid">
 
             <div class="planning-field">
-                <label for="quantidade-registros">Quantidade de registros:</label>
+
+                <label for="quantidade-registros">
+                    Quantidade de registros:
+                </label>
+
                 <input
                     type="number"
                     id="quantidade-registros"
                     placeholder="Ex: 20"
                 >
+
             </div>
 
+
             <div class="planning-field">
-                <label for="tipo-registro">Tipo de registro:</label>
+
+                <label for="tipo-registro">
+                    Tipo de registro:
+                </label>
+
                 <select id="tipo-registro">
+
                     <option value="">Selecione</option>
-                    <option>Diário</option>
-                    <option>Semanal</option>
-                    <option>Mensal</option>
+
+                    <option value="Diário">Diário</option>
+
+                    <option value="Semanal">Semanal</option>
+
+                    <option value="Mensal">Mensal</option>
+
                 </select>
+
             </div>
 
         </div>
 
+
         <textarea
+            id="diario"
             placeholder="Registre observações e acontecimentos do período..."
         ></textarea>
 
     </section>
 
+
+    <!-- BOTÕES -->
+
     <div class="planning-actions">
 
-        <button type="button" id="salvar-planejamento" class="planning-button">
+        <button
+            type="button"
+            id="salvar-planejamento"
+            class="planning-button"
+        >
+
             💾 Salvar planejamento
+
         </button>
 
-        <button type="button" class="planning-button secondary-button">
+
+        <button
+            type="button"
+            class="planning-button secondary-button"
+            onclick="window.print()"
+        >
+
             🖨️ Imprimir
+
         </button>
 
     </div>
 
 </main>
 
+
+<!-- RODAPÉ -->
+
 <footer>
+
     Portal Institucional © 2026
+
 </footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="js/planejamento.js"></script>
 
 </body>
 </html>
