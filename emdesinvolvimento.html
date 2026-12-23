@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Em Desenvolvimento</title>
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚧</text></svg>">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="modoescuro.js"></script>
+
+    <style>
+
+        .development-container {
+            max-width: 650px;
+            margin: 70px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .development-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 45px 30px;
+            box-shadow: 0 5px 20px var(--shadow);
+        }
+
+        .development-icon {
+            font-size: 75px;
+            margin-bottom: 20px;
+        }
+
+        .development-card h2 {
+            color: var(--primary);
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .development-card p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .development-status {
+            display: inline-block;
+            background: #fff3cd;
+            color: #856404;
+            padding: 9px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin: 15px 0 25px;
+        }
+
+        body.dark-mode .development-status {
+            background: #59451e;
+            color: #ffda83;
+        }
+
+        .development-button {
+            display: inline-block;
+            padding: 13px 25px;
+            background: #1766a3;
+            color: white;
+            border-radius: 7px;
+            font-weight: bold;
+            transition: .2s;
+        }
+
+        .development-button:hover {
+            background: #104b7d;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+
+            .development-container {
+                margin: 35px auto;
+            }
+
+            .development-card {
+                padding: 35px 20px;
+            }
+
+            .development-card h2 {
+                font-size: 21px;
+            }
+
+            .development-icon {
+                font-size: 60px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <a href="index.html" class="back-link">&larr;</a>
+
+    <button id="theme-toggle" onclick="toggleTheme()">
+        🌙 Modo escuro
+    </button>
+
+    <h1>🏫 Portal Institucional</h1>
+
+    <span>Área do Sistema</span>
+
+</header>
+
+
+<main class="development-container">
+
+    <section class="development-card">
+
+        <div class="development-icon">
+            🚧
+        </div>
+
+        <h2>Página em Desenvolvimento</h2>
+
+        <p>
+            Estamos trabalhando para disponibilizar esta funcionalidade.
+        </p>
+
+        <p>
+            Em breve, você poderá utilizar este recurso
+            normalmente através do Portal Institucional.
+        </p>
+
+        <div class="development-status">
+            ⚙️ Em construção
+        </div>
+
+        <br>
+
+        <a href="javascript:history.back()" class="development-button">
+            ← Voltar
+        </a>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    Portal Institucional © 2026
+
+</footer>
+
+</body>
+
+</html>
