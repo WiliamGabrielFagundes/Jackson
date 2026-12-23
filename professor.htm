@@ -7,13 +7,19 @@
     <title>Portal do Professor</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨‍🏫</text></svg>">
     <link rel="stylesheet" href="css/style.css">
+
+    <script src="modoescuro.js"></script>
 </head>
 
 <body>
 
 <header>
-    <a href="login.html">&larr;</a>
+    <a href="index.html">&larr;</a>
 
+    <button id="theme-toggle" onclick="toggleTheme()">
+        🌙 Modo escuro
+    </button>
+    
     <h1>🏫 Portal do Professor</h1>
 
     <span>Área do Professor</span>
@@ -24,11 +30,28 @@
     <section class="welcome">
         <h2>Bem-vindo ao Portal do Professor!</h2>
         <p>Selecione uma das opções abaixo para acessar os recursos.</p>
+
+        <div class="manage-area">
+            <label for="gerenciar">Turmas:</label>
+
+            <select id="gerenciar">
+                <option value="">Selecione</option>
+                <option>Turma 1</option>
+                <option>Turma 2</option>
+                <option>Turma 3</option>
+            </select>
+        </div>
     </section>
 
     <h3 class="section-title">Menu Principal</h3>
 
     <section class="menu">
+
+        <a href="turmas.html" class="card">
+            <div class="icon">👦👧</div>
+            <h3>Turmas</h3>
+            <p>Organize seus planejamentos pedagógicos e atividades.</p>
+        </a>
 
         <a href="planejamento.html" class="card">
             <div class="icon">📅</div>

@@ -1,3 +1,8 @@
+
+/* =================================
+   CONFIGURAÇÕES GERAIS
+================================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -5,23 +10,96 @@
     font-family: Arial, sans-serif;
 }
 
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* =================================
+   VARIÁVEIS DE CORES
+================================= */
+
+:root {
+    --background: linear-gradient(135deg, #102b50, #1766a3);
+    --surface: #ffffff;
+    --text: #333333;
+    --title: #17395e;
+    --secondary: #777777;
+    --border: #cccccc;
+    --input-background: #ffffff;
+    --option-selected: #eaf3fc;
+    --shadow: rgba(0,0,0,0.2);
+}
+
+/* =================================
+   MODO ESCURO
+================================= */
+
+body.dark-mode {
+    --background: linear-gradient(135deg, #080f19, #14283d);
+    --surface: #1c2733;
+    --text: #e6edf5;
+    --title: #75baff;
+    --secondary: #aab7c5;
+    --border: #3b4c5e;
+    --input-background: #263442;
+    --option-selected: #263f56;
+    --shadow: rgba(0,0,0,0.4);
+}
+
+/* =================================
+   CORPO
+================================= */
+
 body {
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: linear-gradient(135deg, #102b50, #1766a3);
-    padding: 20px;   
+    background: var(--background);
+    padding: 20px;
+    transition: background .3s;
 }
 
+/* =================================
+   BOTÃO DE TEMA
+================================= */
+
+#theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 15px;
+    background: #1766a3;
+    color: white;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: .2s;
+}
+
+#theme-toggle:hover {
+    background: #104b7d;
+}
+
+/* =================================
+   CONTAINER DE LOGIN
+================================= */
+
 .login-container {
-    background: white;
+    background: var(--surface);
     width: 100%;
     max-width: 430px;
     padding: 35px;
     border-radius: 15px;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    box-shadow: 0 8px 30px var(--shadow);
+    transition: background .3s;
 }
+
+/* =================================
+   CABEÇALHO
+================================= */
 
 .header {
     text-align: center;
@@ -42,15 +120,19 @@ body {
 }
 
 h1 {
-    color: #17395e;
+    color: var(--title);
     font-size: 25px;
 }
 
 .subtitle {
-    color: #777;
+    color: var(--secondary);
     margin-top: 8px;
     font-size: 14px;
 }
+
+/* =================================
+   CAMPOS DO FORMULÁRIO
+================================= */
 
 .form-group {
     margin-bottom: 18px;
@@ -59,7 +141,7 @@ h1 {
 label {
     display: block;
     margin-bottom: 8px;
-    color: #333;
+    color: var(--text);
     font-weight: bold;
     font-size: 14px;
 }
@@ -67,18 +149,29 @@ label {
 input {
     width: 100%;
     padding: 13px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--border);
     border-radius: 7px;
     font-size: 15px;
     outline: none;
+    background: var(--input-background);
+    color: var(--text);
+    transition: .2s;
 }
 
 input:focus {
     border-color: #1766a3;
 }
 
+input::placeholder {
+    color: var(--secondary);
+}
+
+/* =================================
+   OPÇÕES
+================================= */
+
 .options-title {
-    color: #333;
+    color: var(--text);
     font-size: 14px;
     font-weight: bold;
     margin-bottom: 13px;
@@ -93,25 +186,31 @@ input:focus {
 
 .option {
     padding: 13px 8px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--border);
     border-radius: 7px;
     cursor: pointer;
     font-size: 14px;
     display: flex;
     align-items: center;
     gap: 7px;
+    color: var(--text);
+    transition: .2s;
 }
 
 .option:has(input:checked) {
-    background: #eaf3fc;
+    background: var(--option-selected);
     border-color: #1766a3;
-    color: #1766a3;
+    color: var(--title);
 }
 
 .option input {
     width: auto;
     accent-color: #1766a3;
 }
+
+/* =================================
+   BOTÃO LOGIN
+================================= */
 
 .btn-login {
     width: 100%;
@@ -123,15 +222,44 @@ input:focus {
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
+    transition: .2s;
 }
 
 .btn-login:hover {
     background: #104b7d;
 }
 
+/* =================================
+   RODAPÉ
+================================= */
+
 footer {
     text-align: center;
     margin-top: 25px;
-    color: #888;
+    color: var(--secondary);
     font-size: 12px;
+}
+
+/* =================================
+   RESPONSIVIDADE
+================================= */
+
+@media (max-width: 480px) {
+
+    .login-container {
+        padding: 25px 20px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .options {
+        grid-template-columns: 1fr;
+    }
+
+    #theme-toggle {
+        top: 10px;
+        right: 10px;
+    }
 }
