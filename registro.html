@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registro Geral / Específico</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="modoescuro.js"></script>
+    <script src="registro.js"></script>
+    
+</head>
+
+<body>
+
+<header class="planning-header">
+
+    <a href="professor.htm" class="back-link">&larr;</a>
+
+    <h1>📋 Registro Geral / Específico</h1>
+
+    <button id="theme-toggle" onclick="toggleTheme()">
+        🌙 Modo escuro
+    </button>
+
+    <span>Portal do Professor</span>
+
+</header>
+
+
+<main class="container planning-container">
+
+    <section class="welcome">
+
+        <h2>Registro Pedagógico</h2>
+
+        <p>
+            Consulte o planejamento e registre observações
+            gerais ou individuais dos alunos.
+        </p>
+
+    </section>
+
+
+    <!-- DATA -->
+
+    <section class="planning-panel">
+
+        <h2>📅 Selecionar Data</h2>
+
+        <div class="planning-grid">
+
+            <div class="planning-field">
+                <label for="dia">Dia:</label>
+                <select id="dia"></select>
+            </div>
+
+            <div class="planning-field">
+                <label for="mes">Mês:</label>
+                <select id="mes"></select>
+            </div>
+
+            <div class="planning-field">
+                <label for="ano">Ano:</label>
+                <select id="ano"></select>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PESSOA -->
+
+    <section class="planning-panel">
+
+        <h2>👥 Selecionar Pessoa</h2>
+
+        <div class="planning-field">
+
+            <label for="pessoa">Aluno:</label>
+
+            <select id="pessoa">
+
+                <option value="todos">Todos os alunos</option>
+
+            </select>
+
+        </div>
+
+        <div class="manage-area">
+
+            <label for="novo-aluno">Adicionar aluno à lista:</label>
+
+            <input
+                type="text"
+                id="novo-aluno"
+                placeholder="Nome do aluno"
+            >
+
+            <button
+                type="button"
+                class="planning-button"
+                id="adicionar-aluno"
+            >
+                ➕ Adicionar aluno
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- PLANEJAMENTO -->
+
+    <section class="planning-panel">
+
+        <h2>📚 Planejamento do Período</h2>
+
+        <div id="planejamento-consulta">
+
+            <p>
+                Selecione uma data para consultar o planejamento.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- REGISTRO -->
+
+    <section class="planning-panel">
+
+        <h2>📝 Novo Registro</h2>
+
+        <div class="planning-grid">
+
+            <div class="planning-field">
+
+                <label>Data do registro:</label>
+
+                <input
+                    type="text"
+                    id="data-registro"
+                    readonly
+                >
+
+            </div>
+
+            <div class="planning-field">
+
+                <label>Pessoa selecionada:</label>
+
+                <input
+                    type="text"
+                    id="pessoa-selecionada"
+                    readonly
+                >
+
+            </div>
+
+        </div>
+
+        <label for="observacao">
+            Descrição / Observações:
+        </label>
+
+        <textarea
+            id="observacao"
+            class="large-textarea"
+            placeholder="Descreva as experiências, acontecimentos, observações e avanços..."
+        ></textarea>
+
+        <div class="planning-actions">
+
+            <button
+                type="button"
+                class="planning-button"
+                id="salvar-registro"
+            >
+                💾 Salvar registro
+            </button>
+
+            <button
+                type="button"
+                class="planning-button secondary-button"
+                id="limpar-registro"
+            >
+                🧹 Limpar
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- REGISTROS SALVOS -->
+
+    <section class="planning-panel">
+
+        <h2>📂 Registros Salvos</h2>
+
+        <div id="lista-registros">
+
+            <p>Nenhum registro encontrado.</p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+    Portal Institucional © 2026
+</footer>
+
+
+<script src="js/registro.js"></script>
+
+</body>
+</html>

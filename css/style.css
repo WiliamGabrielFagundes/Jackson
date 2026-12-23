@@ -234,6 +234,17 @@ header span {
     border-bottom: 1px solid var(--border);
 }
 
+.manage-area input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 14px;
+    background: var(--input-background);
+    color: var(--text);
+    outline: none;
+}
+
 /* =================================
    CAMPOS
 ================================= */
