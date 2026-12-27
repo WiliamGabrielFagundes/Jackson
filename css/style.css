@@ -411,6 +411,125 @@ header span {
     font-size: 12px;
 }
 
+
+/* =================================
+   REGISTRO DE PONTOS
+================================= */
+
+.points-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.point-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.point-card h3 {
+    color: var(--primary);
+    font-size: 17px;
+}
+
+.point-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 25px;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.point-justification {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+.point-photo {
+    max-width: 220px;
+    max-height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.point-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.point-actions button {
+    padding: 9px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+    background: #1766a3;
+}
+
+.point-actions .delete-button {
+    background: #c0392b;
+}
+
+.point-actions button:hover {
+    opacity: .85;
+}
+
+.photo-preview-container {
+    display: none;
+    margin: 15px 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.photo-preview-container img {
+    max-width: 250px;
+    max-height: 200px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 25px;
+    color: var(--text-secondary);
+}
+
+#point-photo {
+    cursor: pointer;
+}
+
+#point-form textarea {
+    min-height: 120px;
+}
+
+@media (max-width: 600px) {
+
+    .point-info {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .point-actions {
+        flex-direction: column;
+    }
+
+    .point-actions button {
+        width: 100%;
+    }
+
+}
+
 /* =================================
    RODAPÉ
 ================================= */

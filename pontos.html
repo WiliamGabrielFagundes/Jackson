@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registro de Pontos</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="modoescuro.js" defer></script>
+</head>
+
+<body>
+
+<header class="planning-header">
+
+    <a href="index.html" class="back-link">←</a>
+
+    <h1>👤 Registro de Pontos</h1>
+
+    <span>Área Pessoal</span>
+
+    <button id="theme-toggle" onclick="toggleTheme()">
+        🌙 Modo escuro
+    </button>
+
+</header>
+
+<main class="container planning-container">
+
+    <section class="welcome">
+        <h2>Controle de Pontos</h2>
+        <p>Cadastre, consulte e gerencie seus registros de ponto.</p>
+    </section>
+
+    <!-- FORMULÁRIO -->
+
+    <section class="planning-panel">
+
+        <h2 id="form-title">📝 Novo Registro de Ponto</h2>
+
+        <form id="point-form">
+
+            <input type="hidden" id="point-id">
+
+            <div class="planning-grid">
+
+                <div class="planning-field">
+                    <label for="point-date">Data:</label>
+                    <input type="date" id="point-date" required>
+                </div>
+
+                <div class="planning-field">
+                    <label for="point-time">Horário:</label>
+                    <input type="time" id="point-time"
+                           step="1" required>
+                </div>
+
+                <div class="planning-field">
+                    <label for="point-type">Tipo de registro:</label>
+
+                    <select id="point-type" required>
+                        <option value="">Selecione</option>
+                        <option value="Entrada">Entrada</option>
+                        <option value="Saída para intervalo">Saída para intervalo</option>
+                        <option value="Retorno do intervalo">Retorno do intervalo</option>
+                        <option value="Saída">Saída</option>
+                        <option value="Outro">Outro</option>
+                    </select>
+                </div>
+
+                <div class="planning-field">
+                    <label for="point-photo">Foto (opcional):</label>
+
+                    <input type="file"
+                           id="point-photo"
+                           accept="image/*"
+                           capture="environment">
+                </div>
+
+            </div>
+
+            <!-- PRÉVIA DA FOTO -->
+
+            <div id="photo-preview-container" class="photo-preview-container">
+
+                <img id="photo-preview" alt="Prévia da foto">
+
+                <button type="button"
+                        id="remove-photo"
+                        class="planning-button secondary-button">
+                    Remover foto
+                </button>
+
+            </div>
+
+            <!-- JUSTIFICATIVA -->
+
+            <div class="planning-field">
+                <label for="point-justification">
+                    Justificativa / Observações:
+                </label>
+
+                <textarea id="point-justification"
+                          placeholder="Informe uma justificativa ou observação (opcional)..."></textarea>
+            </div>
+
+            <div class="planning-actions">
+
+                <button type="submit" class="planning-button" id="save-button">
+                    💾 Salvar ponto
+                </button>
+
+                <button type="button"
+                        class="planning-button secondary-button"
+                        id="cancel-edit"
+                        hidden>
+                    Cancelar edição
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- HISTÓRICO -->
+
+    <section class="planning-panel">
+
+        <h2>📋 Histórico de Pontos</h2>
+
+        <div class="planning-grid">
+
+            <div class="planning-field">
+                <label for="filter-date">Filtrar por data:</label>
+                <input type="date" id="filter-date">
+            </div>
+
+            <div class="planning-field">
+                <label for="filter-type">Filtrar por tipo:</label>
+
+                <select id="filter-type">
+                    <option value="">Todos</option>
+                    <option value="Entrada">Entrada</option>
+                    <option value="Saída para intervalo">Saída para intervalo</option>
+                    <option value="Retorno do intervalo">Retorno do intervalo</option>
+                    <option value="Saída">Saída</option>
+                    <option value="Outro">Outro</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="planning-actions">
+
+            <button type="button"
+                    class="planning-button secondary-button"
+                    id="clear-filters">
+                Limpar filtros
+            </button>
+
+        </div>
+
+        <div id="points-list" class="points-list">
+
+            <p class="empty-message">
+                Nenhum ponto cadastrado.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    Portal Institucional © 2026
+</footer>
+
+<script src="pontos.js"></script>
+
+</body>
+</html>
